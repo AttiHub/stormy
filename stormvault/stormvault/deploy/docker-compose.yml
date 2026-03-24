@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  gateway:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./tls:/etc/stormvault/tls:ro
+      - ./enclave:/etc/stormvault/enclave:ro
+      - ./keys:/etc/stormvault/keys:ro
+      - docstore:/var/stormvault/docs
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=stormvault
+      - DB_USER=sv_gateway
+      - DB_PASSWORD=localdev_changeme
+      - DB_SSLMODE=disable
+      - REDIS_ADDR=redis:6379
+      - REDIS_PASSWORD=
+      - DEBUG=true
+      - STORMVAULT_ENV=development
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  postgres:
+    image: postgres:15-bookworm
+    environment:
+      POSTGRES_DB: stormvault
+      POSTGRES_USER: sv_gateway
+      POSTGRES_PASSWORD: localdev_changeme
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sv_gateway -d stormvault"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-bookworm
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
+  docstore:

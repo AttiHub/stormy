@@ -1,0 +1,39 @@
+{
+  "valid_personnel": [
+    {
+      "id": "P-99001",
+      "username": "test.analyst",
+      "clearance": "SECRET",
+      "roles": ["ANALYST", "READONLY"],
+      "groups": ["CN=sv-analysts,OU=Groups", "CN=sv-readonly,OU=Groups"]
+    },
+    {
+      "id": "P-99002",
+      "username": "test.admin",
+      "clearance": "TS_SCI",
+      "roles": ["ADMIN", "AUDITOR"],
+      "groups": ["CN=sv-admins,OU=Groups", "CN=sv-auditors,OU=Groups"]
+    },
+    {
+      "id": "P-99003",
+      "username": "test.operator",
+      "clearance": "TOP_SECRET",
+      "roles": ["OPERATOR"],
+      "groups": ["CN=sv-operators,OU=Groups"]
+    }
+  ],
+  "test_documents": [
+    {
+      "id": "test-doc-001",
+      "title": "Unit Test Document Unclass",
+      "classification": "UNCLASSIFIED",
+      "file_path": "UNCLASSIFIED/te/test-doc-001"
+    },
+    {
+      "id": "test-doc-002",
+      "title": "Unit Test Document Secret",
+      "classification": "SECRET",
+      "file_path": "SECRET/te/test-doc-002"
+    }
+  ]
+}
